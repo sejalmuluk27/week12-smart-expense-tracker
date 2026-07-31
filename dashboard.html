@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h5>Total Expense</h5>
+                <h3>₹ {{ total }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h5>Total Transactions</h5>
+                <h3>{{ expenses|length }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning">
+            <div class="card-body text-center">
+                <h5>Average Expense</h5>
+                <h3>
+                    ₹
+                    {% if expenses|length > 0 %}
+                        {{ (total / expenses|length)|round(2) }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mb-3">
+
+<a href="/add" class="btn btn-success">Add Expense</a>
+
+<a href="/budget" class="btn btn-primary">Budget</a>
+
+<a href="/summary" class="btn btn-info">Summary</a>
+
+<a href="/export" class="btn btn-secondary">Export CSV</a>
+
+<a href="/logout" class="btn btn-danger float-end">Logout</a>
+
+</div>
+
+</form>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Title</th>
+<th>Amount</th>
+<th>Category</th>
+<th>Date</th>
+<th>Action</th>
+
+</tr>
+
+{% for expense in expenses %}
+
+<tr>
+
+<td>{{expense.title}}</td>
+<td>₹ {{expense.amount}}</td>
+<td>{{expense.category}}</td>
+<td>{{expense.date}}</td>
+
+<td>
+
+<a href="/edit/{{expense.id}}" class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a href="/delete/{{expense.id}}" class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

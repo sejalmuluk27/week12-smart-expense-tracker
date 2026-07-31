@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add Expense</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="title"
+placeholder="Expense Title"
+class="form-control mb-3"
+required>
+
+<input
+type="number"
+step="0.01"
+name="amount"
+placeholder="Amount"
+class="form-control mb-3"
+required>
+
+<input
+type="text"
+name="category"
+placeholder="Category"
+class="form-control mb-3"
+required>
+
+<input
+type="date"
+name="date"
+class="form-control mb-3"
+required>
+
+<button class="btn btn-success">
+
+Add Expense
+
+</button>
+
+</form>
+
+{% endblock %}
